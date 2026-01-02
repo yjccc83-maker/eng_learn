@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TOEIC 800+ 互動學習網</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .flip-card { perspective: 1000px; }
+        .flip-card-inner {
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+            cursor: pointer;
+        }
+        .flip-card.flipped .flip-card-inner { transform: rotateY(180deg); }
+        .flip-card-front, .flip-card-back {
+            backface-visibility: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 1rem;
+        }
+        .flip-card-back { transform: rotateY(180deg); }
+    </style>
+</head>
+<body class="bg-slate-50 font-sans text-gray-800">
+
+    <nav class="bg-indigo-600 p-4 text-white shadow-lg">
+        <div class="container mx-auto flex justify-between items-center">
+            <h1 class="text-2xl font-bold tracking-tight">TOEIC Master <span class="text-yellow-400">800</span></h1>
+            <div class="space-x-4">
+                <a href="#" class="hover:text-yellow-200">主題挑戰</a>
+                <a href="#" class="hover:text-yellow-200">模擬練習</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container mx-auto px-4 py-8">
+        <section class="mb-10 bg-white p-6 rounded-xl shadow-sm border border-gray-100">
+            <h2 class="text-lg font-semibold mb-2">你的 800 分之路 (進度: 65%)</h2>
+            <div class="w-full bg-gray-200 rounded-full h-4">
+                <div class="bg-green-500 h-4 rounded-full transition-all duration-1000" style="width: 65%"></div>
+            </div>
+        </section>
+
+        <div class="mb-6">
+            <h3 class="text-xl font-bold mb-4">選擇今日主題</h3>
+            <div class="flex gap-4 overflow-x-auto pb-2">
+                <button class="bg-indigo-100 text-indigo-700 px-6 py-2 rounded-full font-medium border-2 border-indigo-600">商務會議</button>
+                <button class="bg-white text-gray-600 px-6 py-2 rounded-full font-medium border border-gray-300 hover:border-indigo-400">機場物流</button>
+                <button class="bg-white text-gray-600 px-6 py-2 rounded-full font-medium border border-gray-300 hover:border-indigo-400">人力資源</button>
+            </div>
+        </div>
+
+        <div class="flex flex-col items-center">
+            <div id="word-card" class="flip-card w-80 h-48 mb-8" onclick="this.classList.toggle('flipped')">
+                <div class="flip-card-inner relative w-full h-full shadow-xl">
+                    <div class="flip-card-front absolute w-full h-full bg-white border-2 border-indigo-500 text-3xl font-bold text-indigo-600">
+                        Agenda
+                    </div>
+                    <div class="flip-card-back absolute w-full h-full bg-indigo-500 text-white p-4 flex-col text-center">
+                        <p class="text-2xl font-bold mb-2">議程 / 待議事項</p>
+                        <p class="text-sm italic">"The committee set the agenda for the next meeting."</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex gap-4">
+                <button onclick="nextWord()" class="bg-red-400 text-white px-8 py-3 rounded-lg font-bold hover:bg-red-500 shadow-md">太難了</button>
+                <button onclick="nextWord()" class="bg-green-500 text-white px-8 py-3 rounded-lg font-bold hover:bg-green-600 shadow-md">已掌握</button>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        const words = [
+            { en: "Agenda", zh: "議程", ex: "The committee set the agenda." },
+            { en: "Mandatory", zh: "強制性的", ex: "Attendance is mandatory for all staff." },
+            { en: "Incentive", zh: "獎勵 / 動機", ex: "The company offers a bonus as an incentive." }
+        ];
+        let currentIdx = 0;
+
+        function nextWord() {
+            const card = document.getElementById('word-card');
+            card.classList.remove('flipped');
+            
+            setTimeout(() => {
+                currentIdx = (currentIdx + 1) % words.length;
+                document.querySelector('.flip-card-front').innerText = words[currentIdx].en;
+                document.querySelector('.flip-card-back p:first-child').innerText = words[currentIdx].zh;
+                document.querySelector('.flip-card-back p:last-child').innerText = `"${words[currentIdx].ex}"`;
+            }, 200);
+        }
+    </script>
+</body>
+</html>
